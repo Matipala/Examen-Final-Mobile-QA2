@@ -6,3 +6,4 @@ browserstack.err
 *.log
 .env
 .DS_Store
+log/

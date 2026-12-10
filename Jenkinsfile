@@ -30,7 +30,11 @@ pipeline {
                 withCredentials([usernamePassword(credentialsId: 'browserstack-qa2',
                                                   usernameVariable: 'BROWSERSTACK_USERNAME',
                                                   passwordVariable: 'BROWSERSTACK_ACCESS_KEY')]) {
-                    sh 'npm run test:browserstack'
+                    // 1) sube el APK y obtiene bs://...  2) corre las pruebas con esa app
+                    sh '''
+                        export BROWSERSTACK_APP_URL=$(sh scripts/subir-apk-browserstack.sh)
+                        npm run test:browserstack
+                    '''
                 }
             }
         }
