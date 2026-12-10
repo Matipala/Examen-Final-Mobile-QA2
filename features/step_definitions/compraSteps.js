@@ -23,8 +23,10 @@ When('agrego el producto al carrito', async () => {
 });
 
 Then('debería ver la confirmación de producto agregado al carrito', async () => {
-    const mensaje = await ProductoPage.getMensajeAgregado();
+    const mensaje = ProductoPage.getMensajeAgregado();
     assert.ok(mensaje.includes('Agregado al carrito'), `Mensaje inesperado: "${mensaje}"`);
+    const unidades = await ProductoPage.getUnidadesEnCarrito();
+    assert.notStrictEqual(unidades, '0 unidades', 'El carrito sigue sin unidades del producto');
 });
 
 When('voy al carrito de compra', async () => {

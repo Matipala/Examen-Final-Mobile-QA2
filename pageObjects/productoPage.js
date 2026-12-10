@@ -22,11 +22,20 @@ class ProductoPage extends BasePage {
 
     async agregarAlCarrito() {
         await this.tap(this.btnAgregarAlCarrito);
+        // El aviso desaparece a los 2-3 s: se lee apenas aparece y se guarda
+        // (en BrowserStack, al llegar al step siguiente ya no está en pantalla).
         await this.avisoFlotante.waitForDisplayed({ timeout: 10000 });
+        this.mensajeAgregado = await this.avisoFlotante.getText();
+        await this.captura('Aviso de producto agregado al carrito');
     }
 
-    async getMensajeAgregado() {
-        return this.getText(this.avisoFlotante);
+    getMensajeAgregado() {
+        return this.mensajeAgregado || '';
+    }
+
+    // Contador permanente de la ficha: "1 unidad", "2 unidades"...
+    async getUnidadesEnCarrito() {
+        return this.getText(this.unidadesEnCarrito);
     }
 
     async irAlCarrito() {
